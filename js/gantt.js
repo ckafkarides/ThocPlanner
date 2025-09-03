@@ -39,9 +39,11 @@ export function renderGanttChart() {
             headerHtml += `<div style="grid-column: ${i+1} / span ${colWidth};" class="h-8 border-b border-r text-center font-medium text-sm p-1 flex items-center justify-center">${utils.GREEK_MONTHS[date.getUTCMonth()].substring(0,3)}</div>`;
             currentMonth = date.getUTCMonth();
         }
+        
         const globalColor = state.getGlobalHighlightColor(date);
         const highlightStyle = globalColor ? `background-color: ${utils.hexToRgba(globalColor, 0.3)};` : '';
         const todayClass = date.getTime() === state.todayUTC.getTime() ? 'today-highlight' : '';
+        
         headerHtml += `<div style="grid-column: ${i+1}; grid-row: 2; ${highlightStyle}" class="h-8 border-b border-r text-center text-xs flex items-center justify-center font-semibold ${todayClass}">${utils.GREEK_DAYS[date.getUTCDay()][0]}</div>`;
         headerHtml += `<div style="grid-column: ${i+1}; grid-row: 3; ${highlightStyle}" class="h-8 border-b border-r text-center text-xs flex items-center justify-center ${todayClass}">${date.getUTCDate()}</div>`;
     }
@@ -52,7 +54,7 @@ export function renderGanttChart() {
     const timelineBodyContainer = document.createElement('div');
     timelineBodyContainer.className = 'gantt-timeline-body-container';
     let productionsHtml = '';
-    let timelineHtml = '<div class="relative">';
+    let timelineHtml = '<div>';
     
     const dataRows = [
         [{label: 'Code', key: 'code'}, {label: 'Name', key: 'name'}], 
@@ -87,11 +89,22 @@ export function renderGanttChart() {
                 if (rowIndex === 3) text = event.space || '';
                 if (rowIndex === 4) text = event.time || '';
             }
-            const bgColor = getHighlightColor(date, prod);
+
+            const eventBgColor = getHighlightColor(date, prod);
+            const globalHighlightColor = state.getGlobalHighlightColor(date);
+            let finalCellBgColor = 'transparent';
+
+            if (globalHighlightColor) {
+                finalCellBgColor = utils.hexToRgba(globalHighlightColor, 0.3);
+            }
+            if (eventBgColor !== 'transparent') {
+                finalCellBgColor = eventBgColor;
+            }
+
             const todayClass = date.getTime() === state.todayUTC.getTime() ? 'today-highlight' : '';
-            const fontWeightClass = bgColor !== 'transparent' ? 'font-bold' : '';
+            const fontWeightClass = eventBgColor !== 'transparent' ? 'font-bold' : '';
             
-            rowHtml += `<div style="background-color: ${bgColor};" data-date-key="${dateKey}" data-row-index="${rowIndex}" data-prod-id="${prod.id}" contenteditable="true" tabindex="0" class="comment-cell ${fontWeightClass} h-8 border-b border-r ${isLast ? 'border-b-4 border-gray-300' : ''} ${todayClass}">${text}</div>`;
+            rowHtml += `<div style="background-color: ${finalCellBgColor};" data-date-key="${dateKey}" data-row-index="${rowIndex}" data-prod-id="${prod.id}" contenteditable="true" tabindex="0" class="comment-cell ${fontWeightClass} h-8 border-b border-r ${isLast ? 'border-b-4 border-gray-300' : ''} ${todayClass}">${text}</div>`;
         }
         rowHtml += '</div>';
         return rowHtml;
@@ -126,6 +139,7 @@ export function renderGanttChart() {
     unifiedGrid.appendChild(timelineBodyContainer);
     ganttGridWrapper.appendChild(unifiedGrid);
     
+    // --- THIS SECTION HAS BEEN REWRITTEN FOR THE FIX ---
     const renderActivityMarkers = (prod, viewStartDate) => {
         let markersHtml = '';
         const pipRules = (state.SETTINGS.highlightingRules || []).filter(r => r.type === 'activityPip');
@@ -160,16 +174,40 @@ export function renderGanttChart() {
 
         let barsAndMarkersHtml = '';
 
+        // This function is now completely rewritten to draw the bar day by day
         const createBar = (startStr, endStr, barType) => {
             const start = utils.parseDate(startStr), end = utils.parseDate(endStr);
             if (!start || !end || end < viewStartDate || start > viewEndDate) return '';
-            const color = (state.SETTINGS.highlightingRules.find(r => r.type === 'gantt' && r.barType === barType) || {}).color || '#ccc';
+            
+            const barColor = (state.SETTINGS.highlightingRules.find(r => r.type === 'gantt' && r.barType === barType) || {}).color || '#ccc';
             const barStart = start < viewStartDate ? viewStartDate : start;
             const barEnd = end > viewEndDate ? viewEndDate : end;
             const startDayIndex = utils.daysBetween(viewStartDate, barStart);
             const duration = utils.daysBetween(barStart, barEnd) + 1;
             if (duration <= 0) return '';
-            return `<div style="position:absolute; top: 7px; left:${startDayIndex * 20}px; width:${duration * 20}px; background-color: ${color}; opacity:0.7" class="gantt-bar tooltip-container rounded h-6 pointer-events-none"><span class="tooltip">${startStr} - ${endStr}</span></div>`;
+
+            let segmentsHtml = '';
+            for (let i = 0; i < duration; i++) {
+                const date = new Date(barStart);
+                date.setUTCDate(date.getUTCDate() + i);
+                const globalColor = state.getGlobalHighlightColor(date);
+                
+                let finalBgStyle = `background-color: ${utils.hexToRgba(barColor, 0.7)};`;
+                if (globalColor) {
+                    const globalBg = utils.hexToRgba(globalColor, 0.3);
+                    const barBg = utils.hexToRgba(barColor, 0.7);
+                    // This CSS layers the translucent global color ON TOP of the bar color
+                    finalBgStyle = `background-image: linear-gradient(${globalBg}, ${globalBg}), linear-gradient(${barBg}, ${barBg});`;
+                }
+
+                segmentsHtml += `<div style="position:absolute; top: 0; left:${i * 20}px; width:20px; height: 24px; ${finalBgStyle}"></div>`;
+            }
+
+            // A single container for the tooltip, with individual segments inside
+            return `<div class="gantt-bar tooltip-container rounded h-6" style="position:absolute; top: 7px; left:${startDayIndex * 20}px; width:${duration * 20}px;">
+                        <span class="tooltip">${startStr} - ${endStr}</span>
+                        ${segmentsHtml}
+                    </div>`;
         };
         
         barsAndMarkersHtml += createBar(prod.rehearsalStart, prod.rehearsalEnd, 'rehearsal');
@@ -200,9 +238,7 @@ export function initializeGanttChart() {
             updateAllViews(true);
         }
         if(e.target.classList.contains('delete-production-btn')) {
-            // REMOVED THE DEBUGGING CODE FROM THE PREVIOUS STEP
             if (confirm('Delete production?')) {
-                // THIS IS THE CORRECTED PART: Call the function in state.js
                 state.deleteProductionById(e.target.dataset.id);
                 state.saveProductions();
                 updateAllViews(true);
