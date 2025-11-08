@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annual Leave — By Employee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+  <div class="container mx-auto p-4 md:p-8">
+    <header class="mb-6 print-hide">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Annual Leave — By Employee</h1>
+          <p class="text-gray-600 mt-1">Φάκελοι ανά εργαζόμενο, με προσθήκη/επεξεργασία/διαγραφή αδειών.</p>
+        </div>
+        <nav class="mt-1">
+          <a href="leave.html" class="px-3 py-2 bg-white border rounded-md shadow-sm hover:shadow">↩ Σύνοψη</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="mb-4 p-4 bg-white rounded-lg shadow print-hide">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label class="text-sm font-semibold">Έτος</label>
+          <select id="lf-year" class="border rounded p-2 w-full"></select>
+        </div>
+        <div>
+          <label class="text-sm font-semibold">Αναζήτηση</label>
+          <input id="lf-search" placeholder="Όνομα/Ρόλος" class="border rounded p-2 w-full" />
+        </div>
+        <div class="flex gap-2 items-end">
+          <button id="lf-expand-all" class="px-3 py-2 bg-white border rounded-md shadow-sm hover:shadow">Expand All</button>
+          <button id="lf-collapse-all" class="px-3 py-2 bg-white border rounded-md shadow-sm hover:shadow">Collapse All</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lf-folders" class="space-y-3"></section>
+  </div>
+
+  <script type="module" src="src/js/leave_folders.js"></script>
+</body>
+</html>

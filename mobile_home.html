@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Προβολή Κινητού — Αρχική</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white dark:bg-[#0b0f19] text-black dark:text-white" style="font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+  <div id="m-header"></div>
+
+  <main class="max-w-screen-sm mx-auto px-4 py-4">
+    <h1 class="text-center text-sm font-semibold mb-1">Προγραμματισμος Τεχνικού Προσωπικού</h1>
+    <p class="text-center text-[12px] text-gray-600 dark:text-gray-300 mb-4">Η εφαρμογή αποτελεί βοηθητικό εργαλείο στο επίσημο πρόγραμμα και το πρόγραμμα ενδέχεται να αλλάξει.</p>
+
+    <div class="grid grid-cols-1 gap-3">
+      <a href="mobile_month.html" class="rounded-xl p-4 bg-white dark:bg-[#111827] shadow hover:shadow-md transition">
+        <div class="text-base font-semibold mb-1">Μήνας</div>
+        <div class="text-[12px] text-gray-600 dark:text-gray-300">Ανάγνωση τρέχοντος μήνα (read-only).</div>
+      </a>
+      <a href="mobile_week.html" class="rounded-xl p-4 bg-white dark:bg-[#111827] shadow hover:shadow-md transition">
+        <div class="text-base font-semibold mb-1">Εβδομάδα</div>
+        <div class="text-[12px] text-gray-600 dark:text-gray-300">Τρέχουσα και επόμενη εβδομάδα (read-only).</div>
+      </a>
+      <a href="mobile_day.html" class="rounded-xl p-4 bg-white dark:bg-[#111827] shadow hover:shadow-md transition">
+        <div class="text-base font-semibold mb-1">Ημέρα</div>
+        <div class="text-[12px] text-gray-600 dark:text-gray-300">Σήμερα μέσα στην τρέχουσα εβδομάδα (read-only).</div>
+      </a>
+      <a href="mobile_staff.html" class="rounded-xl p-4 bg-white dark:bg-[#111827] shadow hover:shadow-md transition">
+        <div class="text-base font-semibold mb-1">Πρ. Τ. Πρ.</div>
+        <div class="text-[12px] text-gray-600 dark:text-gray-300">Ημερήσια προβολή προσωπικού με αρχικά & ρόλους.</div>
+      </a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { renderMobileHeader } from '/src/js/m_common.js';
+    renderMobileHeader('home');
+  </script>
+  <script type="module" src="./src/js/m_common.js"></script>
+</body>
+</html>

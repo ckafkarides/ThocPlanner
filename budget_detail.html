@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Λεπτομέρειες Προϋπολογισμού</title><link rel="stylesheet" href="./styles_budget.css"/></head>
+<body>
+  <div class="container">
+    <div class="flex items-center">
+      <h1 class="h1" id="title">Λεπτομέρειες Προϋπολογισμού</h1>
+      <a class="btn ml-auto" href="./production_budgets.html">↩ Πίσω</a>
+    </div>
+    <div class="card">
+      <div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+        <a class="btn secondary" id="link-σκηνικά">Σκηνικά</a>
+        <a class="btn secondary" id="link-αντικείμενα">Αντικείμενα Σκηνής</a>
+        <a class="btn secondary" id="link-κοστούμια">Κοστούμια</a>
+        <a class="btn secondary" id="link-μακιγιάζ">Μακιγιάζ</a>
+        <a class="btn secondary" id="link-εφε">Ειδικά Εφέ</a>
+        <a class="btn warn" id="link-ταμείο">Ταμείο (5%)</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <h2 class="h2">Σύνολα & Ανάλυση</h2>
+      <div id="totals"></div>
+    </div>
+  </div>
+  <script type="module" src="./src/js/budget/budget_detail.js"></script>
+</body></html>

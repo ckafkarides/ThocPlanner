@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ΠΡΟΓΡΑΜΜΑΤΑ ΠΡΟΣΩΠΙΚΟΥ</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tab{padding:.5rem 1rem;border-radius:.75rem .75rem 0 0;border:1px solid transparent;background:#f3f4f6;cursor:pointer;font-weight:600}
+    .tab-active{background:#fff;border-color:#e5e7eb;border-bottom-color:#fff}
+    .tab-content{display:none}
+    .tab-content-active{display:block}
+    .iframe-wrap{height:78vh;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff}
+    .iframe{width:100%;height:100%}
+    .print-hide{display:var(--print-hide, block)}
+    @media print {.print-hide{display:none} .iframe-wrap{height:auto}}
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+  <div class="container mx-auto p-4 md:p-8">
+    <header class="mb-4 print-hide">
+      <div class="flex items-center justify-between gap-3 mb-2">
+        <a href="index.html" class="text-sm text-indigo-700 hover:underline">Αρχική</a>
+        <a href="ai_planner.html" class="px-3 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 shadow-sm" target="_blank" rel="noopener">Wings</a>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold">ΠΡΟΓΡΑΜΜΑΤΑ ΠΡΟΣΩΠΙΚΟΥ</h1>
+          <p class="text-sm text-gray-500">Προβολή όπως στο Theatre Production Dashboard. Το Working staff schedule παραμένει ως έχει.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="mt-2">
+      <div id="tab-nav-bar" class="flex gap-2 border-b border-gray-200 print-hide">
+        <button class="tab tab-active" data-tab-id="workSchedule">Working staff schedule</button>
+        <button class="tab" data-tab-id="diary">Monthly Diary</button>
+        <button class="tab" data-tab-id="prodSchedule">Weekly production Schedule</button>
+        <button class="tab" data-tab-id="dailySchedule">Daily production Schedule</button>
+      </div>
+
+      <div id="workSchedule" class="tab-content tab-content-active">
+        <div class="iframe-wrap">
+          <iframe class="iframe" src="weekly.html?embed=1" title="Working Staff Schedule"></iframe>
+        </div>
+      </div>
+
+      <div id="diary" class="tab-content">
+        <div class="iframe-wrap">
+          <iframe class="iframe" src="monthly_embed.html?embed=1" title="Monthly Diary"></iframe>
+        </div>
+      </div>
+
+      <div id="prodSchedule" class="tab-content">
+        <div class="iframe-wrap">
+          <iframe class="iframe" src="weekly_prod_embed.html?embed=1" title="Weekly Production Schedule"></iframe>
+        </div>
+      </div>
+
+      <div id="dailySchedule" class="tab-content">
+        <div class="iframe-wrap">
+          <iframe class="iframe" src="daily_embed.html?embed=1" title="Daily Production Schedule"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/js/staff_programs_entry.js"></script>
+</body>
+</html>

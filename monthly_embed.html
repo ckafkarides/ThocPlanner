@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Monthly Diary (Embed)</title>
+<link rel="stylesheet" href="styles.css">
+</head><body class="bg-gray-100 text-gray-800 antialiased">
+<div class="container mx-auto p-4 md:p-8">
+  <header class="mb-6 print-hide"><h1 class="text-2xl font-bold">Monthly Diary</h1></header>
+
+<div id="universal-nav" class="p-4 bg-white rounded-lg shadow-sm border flex flex-wrap items-center justify-between gap-4 sticky top-4 z-40 print-hide">
+  <div class="flex items-center gap-2">
+    <button id="nav-prev-week" class="px-3 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300">&laquo;</button>
+    <button id="nav-prev-day" class="px-3 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300">&lsaquo;</button>
+    <button id="nav-today" class="px-4 py-2 bg-indigo-100 text-indigo-700 font-semibold rounded-md hover:bg-indigo-200">Today</button>
+    <button id="nav-next-day" class="px-3 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300">&rsaquo;</button>
+    <button id="nav-next-week" class="px-3 py-2 bg-gray-200 text-gray-800 font-semibold rounded-md hover:bg-gray-300">&raquo;</button>
+  </div>
+  <div id="nav-date-display" class="text-center">
+    <div id="nav-date-str" class="text-lg font-bold text-gray-800"></div>
+    <div id="nav-week-str" class="text-sm font-medium text-gray-500"></div>
+  </div>
+  <div class="flex items-center gap-2">
+    <button id="nav-goto-btn" class="px-4 py-2 bg-gray-800 text-white font-semibold rounded-md hover:bg-gray-700">Go To...</button>
+  </div>
+</div>
+
+<div id="goto-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 print-hide">
+  <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-sm">
+    <h3 class="text-lg font-semibold mb-3">Μετάβαση σε ημερομηνία</h3>
+    <input type="date" id="goto-date-input" class="w-full border rounded p-2 mb-4" />
+    <div class="flex justify-end gap-2">
+      <button id="cancel-goto-btn" class="px-3 py-2 bg-gray-200 rounded">Cancel</button>
+      <button id="submit-goto-btn" class="px-3 py-2 bg-blue-600 text-white rounded">Go</button>
+    </div>
+  </div>
+</div>
+
+  
+<div class="bg-white p-6 rounded-lg shadow-md printable-area">
+  <h2 id="md-month-year" class="text-2xl font-bold text-center mb-4">—</h2>
+  <div id="monthly-diary-grid" class="diary-grid"></div>
+</div>
+
+</div>
+<script type="module" src="src/js/monthly_embed_entry.js"></script>
+
+<script>
+(function(){
+  try{
+    const qp = new URLSearchParams(location.search);
+    if(qp.get('embed') === '1') {
+      // Hide top header areas and any home/back links
+      document.querySelectorAll('header, .print-hide a[href$="index.html"], a#btn-home-link').forEach(el => el && (el.style.display='none'));
+      // Add an 'embedded' class to body for any CSS tweaks
+      document.body.classList.add('embedded');
+    }
+  }catch(e){}
+})();
+</script>
+
+</body></html>

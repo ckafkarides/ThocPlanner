@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Production Contacts • Emergency</title><link rel="stylesheet" href="styles.css"></head>
+<body class="bg-gray-100 text-gray-800 antialiased"><div class="container mx-auto p-4 md:p-8"><header class="mb-6 print-hide"><div class="flex items-start justify-between gap-2"><div>
+<h1 class="text-3xl md:text-4xl font-bold text-gray-900">Emergency Contacts</h1><p class="text-gray-600 mt-1">Common list (per production), with editable Cyprus preset</p></div>
+<div class="flex gap-2"><a href="production_contacts.html" class="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium bg-white shadow border hover:shadow-md">Back</a>
+<a href="index.html" class="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium bg-white shadow border hover:shadow-md">Home</a></div></div>
+<div class="text-sm text-gray-500" id="pce-meta">—</div></header>
+<section class="bg-white rounded-2xl shadow border p-4 md:p-6"><div class="mb-3 flex flex-wrap gap-2">
+<button id="pce-apply-cyprus" class="btn secondary">Apply Cyprus preset</button><button id="pce-add" class="btn">+ Add</button><button id="pce-save" class="btn success">Save</button><button id="pce-reset" class="btn secondary">Reset</button></div>
+<div class="overflow-auto"><table class="min-w-full text-sm"><thead><tr class="bg-gray-50 text-gray-700">
+<th class="text-left px-3 py-2">Name</th><th class="text-left px-3 py-2">Phone</th><th class="text-left px-3 py-2">Role/Description</th><th class="text-left px-3 py-2">Notes</th><th class="text-left px-3 py-2"></th>
+</tr></thead><tbody id="pce-rows"></tbody></table></div><p class="text-xs text-gray-500 mt-4">⚠️ Please verify all numbers locally before a performance/tour.</p></section></div>
+<script type="module" src="./src/js/contacts_emergency.js"></script></body></html>

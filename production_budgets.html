@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Προϋπολογισμοί Παραγωγών (Πρώτη Εκτίμηση)</title>
+  <link rel="stylesheet" href="./styles_budget.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="flex items-center">
+      <div>
+        <div class="small">Επεξεργάσιμη λίστα με όλες τις παραγωγές και σύνολα ανά κατηγορία.</div>
+        <h1 class="h1">Προϋπολογισμοί Παραγωγών (Πρώτη Εκτίμηση)</h1>
+      </div>
+      <div class="ml-auto flex gap-2">
+        <a class="btn secondary" href="./dept_estimates.html">Εκτιμήσεις Τμημάτων</a>
+        <a class="btn dark" href="./production_forecast.html">Forecast</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <label class="label">Σεζόν / Προβολή</label>
+      <div class="flex items-center gap-3">
+        <select id="season-select" class="select" style="max-width:460px;"></select>
+        <button id="add-production" class="btn success">+ Προσθήκη Παραγωγής</button>
+        <button id="export-csv" class="btn secondary">Εξαγωγή CSV</button>
+        <button id="print-table" class="btn dark">Εκτύπωση</button>
+      </div>
+    </div>
+
+    <div class="flex gap-3 small" style="margin:10px 4px;">
+      <span class="badge">• Προτεινόμενος (επεξεργάσιμος)</span>
+      <span class="badge">• Κοστολόγηση από Τμήματα</span>
+      <span class="badge">• Πληρωμένα έξοδα</span>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="table-wrap" style="overflow:auto;">
+        <table class="table" id="budgets-table">
+          <thead>
+            <tr>
+              <th style="min-width:360px;">Παραγωγή (Κωδ. – Όνομα)</th>
+              <th style="min-width:140px;">Τύπος</th>
+              <th>Α. Σκηνικά</th>
+              <th>Β. Αντικείμενα Σκηνής</th>
+              <th>Γ. Κοστούμια</th>
+              <th>Δ. Στούντιο</th>
+              <th>Ε. Ειδικές Ανάγκες</th>
+              <th>ΣΤ. Απρόβλεπτα</th>
+              <th>Ζ. Τεχνικό Σύνολο Παραγωγής</th>
+              <th>Γενικό Σύνολο</th>
+            </tr>
+          </thead>
+          <tbody id="budgets-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="prod-editor-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="hd"><span id="prod-editor-title">Νέα Παραγωγή</span></div>
+      <div class="bd">
+        <div class="flex gap-3" style="flex-wrap:wrap;">
+          <div style="flex:1; min-width:200px;">
+            <label class="label">Σεζόν (π.χ. 2025-2026)</label>
+            <input id="prod-season" class="input" />
+          </div>
+          <div style="flex:1; min-width:160px;">
+            <label class="label">Κωδικός</label>
+            <input id="prod-code" class="input" />
+          </div>
+          <div style="flex:2; min-width:240px;">
+            <label class="label">Όνομα</label>
+            <input id="prod-name" class="input" />
+          </div>
+        </div>
+      </div>
+      <div class="ft">
+        <button id="prod-editor-close" class="btn secondary">Άκυρο</button>
+        <button id="prod-editor-save" class="btn success">Αποθήκευση</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/js/budget/production_budgets.js"></script>
+</body>
+</html>

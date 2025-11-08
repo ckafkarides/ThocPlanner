@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Πρ. Τ. Πρ. (Κινητό)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white dark:bg-[#0b0f19] text-black dark:text-white" style="font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+  <div id="m-header"></div>
+  <main class="max-w-screen-sm mx-auto px-3 py-3">
+    <div class="flex items-center justify-between mb-2">
+      <button id="s-prev" class="px-2 py-1 text-[12px] rounded bg-gray-200 dark:bg-[#374151]">←</button>
+      <div id="s-title" class="text-center text-sm font-semibold">Ημερήσια Προβολή</div>
+      <button id="s-next" class="px-2 py-1 text-[12px] rounded bg-gray-200 dark:bg-[#374151]">→</button>
+    </div>
+    <div id="s-list" class="rounded-lg bg-white dark:bg-[#111827] shadow divide-y divide-gray-100 dark:divide-[#1f2937]"></div>
+  </main>
+
+  <script type="module">
+    import { renderMobileHeader } from '/src/js/m_common.js';
+    import * as state from '/src/js/state.js';
+    import * as utils from '/src/js/utils.js';
+    import { currentDate, setCurrentDate, startOfISOWeek, endOfISOWeek, clampToThisAndNextWeek } from '/src/js/m_state.js';
+    renderMobileHeader('staff');
+    if (typeof state.loadAllData === 'function') state.loadAllData();
+
+    // Helpers
+    const initials = (name='') => {
+      const parts = String(name).trim().split(/\s+/);
+      if (!parts.length) return '?';
+      const [a,b] = [parts[0], parts[parts.length-1]];
+      return (a[0]||'').toUpperCase() + (b && b[0] ? b[0].toUpperCase() : '');
+    };
+    const roleAcronym = (role='') => {
+      const matches = String(role).match(/[A-ZΑ-Ω]+/g);
+      if (matches && matches.length) return matches.map(s=>s[0]).join('').slice(0,3);
+      return String(role).split(/\s+/).map(w=>w[0]?.toUpperCase()||'').join('').slice(0,3);
+    };
+    const parseRangeToMinutes = (range) => {
+      if (!range || !range.includes('-')) return 0;
+      const [a,b] = range.split('-');
+      const [ah, am] = a.split(':').map(Number);
+      const [bh, bm] = b.split(':').map(Number);
+      let start = new Date(2000,0,1,ah||0,am||0);
+      let end = new Date(2000,0,1,bh||0,bm||0);
+      if (end <= start) end.setDate(end.getDate()+1);
+      return (end - start)/60000;
+    };
+
+    function getWeekKey(d) {
+      const year = d.getUTCFullYear();
+      const week = utils.getWeekNumber(d);
+      return { key: `schedule-${year}-W${week}`, week, year };
+    }
+    function getWeekRange(d) {
+      const week = utils.getWeekNumber(d);
+      const year = d.getUTCFullYear();
+      const start = utils.getDateOfISOWeek(week, year);
+      const end = new Date(start); end.setUTCDate(end.getUTCDate()+6);
+      return { start, end };
+    }
+    function loadWeekData(d) {
+      const { key } = getWeekKey(d);
+      try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+    }
+    function ensureWeekDataForStaff(d, staffLen) {
+      let data = loadWeekData(d);
+      if (!data || !data.schedules || !data.schedules.planned || data.schedules.planned.length !== staffLen) {
+        const blankDay = () => [{time:'', loc:''}, {time:'', loc:''}];
+        const blankSchedule = Array.from({length: staffLen}, () => Array.from({length:7}, blankDay));
+        data = { key: getWeekKey(d).key, schedules: { planned: blankSchedule, modified: JSON.parse(JSON.stringify(blankSchedule)) } };
+      }
+      return data;
+    }
+
+    function renderStaffDay(d) {
+      const staff = state.SETTINGS?.staff || [];
+      const list = document.getElementById('s-list');
+      const { start, end } = getWeekRange(d);
+      const dayIdx = Math.max(0, Math.min(6, Math.floor((d - start)/86400000)));
+      setCurrentDate(clampToThisAndNextWeek(d));
+      document.getElementById('s-title').textContent = d.toLocaleDateString('el', { weekday:'long', day:'2-digit', month:'2-digit' });
+
+      if (!Array.isArray(staff) || staff.length === 0) {
+        list.innerHTML = '<div class="p-2 text-[12px] text-gray-500 dark:text-gray-400">Δεν υπάρχουν καταχωρημένοι εργαζόμενοι.</div>';
+        return;
+      }
+      const data = ensureWeekDataForStaff(d, staff.length);
+      const planned = data.schedules.planned;
+
+      list.innerHTML = staff.map((emp, i) => {
+        const shifts = planned[i][dayIdx] || [{},{}];
+        const total = shifts.reduce((t, s) => t + parseRangeToMinutes(s.time||''), 0);
+        const ini = initials(emp.name);
+        const acr = roleAcronym(emp.role||'');
+        const shiftHtml = shifts.map(s => `<div class="font-semibold">${s.time || '—'} <span class="text-gray-500 dark:text-gray-400 font-normal">${s.loc || ''}</span></div>`).join('');
+        const totH = Math.floor(total/60), totM = String(Math.round(total%60)).padStart(2,'0');
+        return `<div class="flex items-center gap-2 p-2">
+          <div class="w-10 h-10 rounded-full bg-black text-white dark:bg-[#2563eb] flex items-center justify-center font-bold">${ini}</div>
+          <div class="text-[12px] px-2 py-1 rounded-full bg-gray-100 dark:bg-[#1f2937]">${acr || '—'}</div>
+          <div class="flex-1 text-[12px]">${shiftHtml}</div>
+          <div class="text-[12px] text-gray-600 dark:text-gray-300 font-semibold">${totH}:${totM}</div>
+        </div>`;
+      }).join('');
+    }
+
+    // initial day clamped within this+next week
+    renderStaffDay(currentDate);
+
+    // navigation within current+next week
+    const sPrev = document.getElementById('s-prev');
+    const sNext = document.getElementById('s-next');
+    sPrev.addEventListener('click', () => {
+      const d = new Date(currentDate); d.setUTCDate(d.getUTCDate()-1);
+      renderStaffDay(d);
+    });
+    sNext.addEventListener('click', () => {
+      const d = new Date(currentDate); d.setUTCDate(d.getUTCDate()+1);
+      renderStaffDay(d);
+    });
+  </script>
+</body>
+</html>

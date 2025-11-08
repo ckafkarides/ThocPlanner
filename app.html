@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theatre Production Planning Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="mb-6 print-hide"><div class="flex items-start justify-between gap-2"><div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Theatre Production Dashboard</h1>
+            <p class="text-gray-600 mt-1">A unified tool for managing productions from season planning to daily schedules.</p>
+        </div><a id="btn-home-link" href="index.html" title="Αρχική" class="self-start inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Αρχική</a></div></header>
+
+        <div id="universal-nav" class="p-4 bg-white rounded-lg shadow-md border border-gray-200 mb-8 flex flex-wrap items-center justify-between gap-4 sticky top-4 z-40">
+            <div class="flex items-center gap-2">
+                <button id="nav-prev-week" class="px-3 py-2 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300">&lt;&lt;</button>
+                <button id="nav-prev-day" class="px-3 py-2 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300">&lt;</button>
+                <button id="nav-today" class="px-4 py-2 bg-indigo-100 text-indigo-700 font-semibold rounded-md hover:bg-indigo-200">Today</button>
+                <button id="nav-next-day" class="px-3 py-2 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300">&gt;</button>
+                <button id="nav-next-week" class="px-3 py-2 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300">&gt;&gt;</button>
+            </div>
+            <div id="nav-date-display" class="text-center">
+                <div id="nav-date-str" class="text-lg font-bold text-gray-800"></div>
+                <div id="nav-week-str" class="text-sm font-medium text-gray-500"></div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="nav-goto-btn" class="px-4 py-2 bg-gray-600 text-white font-semibold rounded-md hover:bg-gray-700">Go To...</button>
+            </div>
+        </div>
+
+        <div class="border-b border-gray-200 print-hide">
+            <nav id="tab-nav-bar" class="flex -mb-px space-x-6" aria-label="Tabs">
+                <button class="tab tab-active py-4 px-1" data-tab-id="gantt">Yearly Gantt Chart</button>
+                <button class="tab py-4 px-1" data-tab-id="seasonOverview">Season Overview</button>
+                <button class="tab py-4 px-1" data-tab-id="diary">Monthly Diary</button>
+                <button class="tab py-4 px-1" data-tab-id="dailySchedule">Daily Schedule</button>
+                <button class="tab py-4 px-1" data-tab-id="prodSchedule">Weekly Production Schedule</button>
+                <button class="tab py-4 px-1" data-tab-id="settings">Settings</button>
+            </nav>
+        </div>
+
+        <div id="tab-content-container" class="mt-8">
+            <div id="gantt" class="tab-content tab-content-active">
+                <div id="gantt-view-title" class="mb-4 text-lg font-bold text-center text-gray-700"></div>
+                <div id="gantt-grid-wrapper" class="gantt-grid-wrapper"></div>
+            </div>
+            <div id="seasonOverview" class="tab-content">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 id="so-title" class="text-2xl font-bold">Production Management</h2>
+                        <div class="flex items-center gap-4">
+                            <label for="season-selector" class="font-semibold">Season:</label>
+                            <select id="season-selector" class="p-2 border rounded-md"></select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Production</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Code</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Duration (mins)</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actors</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Intervals</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Age Suitability</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Shows</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cancelled</th>
+                                </tr>
+                            </thead>
+                            <tbody id="so-table-body" class="bg-white divide-y divide-gray-200"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="diary" class="tab-content"><div class="bg-white p-6 rounded-lg shadow-md"><h2 id="md-month-year" class="text-2xl font-bold text-center mb-4"></h2><div id="monthly-diary-grid" class="diary-grid"></div></div></div>
+            <div id="dailySchedule" class="tab-content">
+                <div class="bg-white p-6 rounded-lg shadow-md printable-area">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="daily-schedule-title" class="text-2xl font-bold">Daily Schedule</h2>
+                        <button id="print-daily-btn" class="px-4 py-2 bg-gray-600 text-white font-semibold rounded-md hover:bg-gray-700 print-hide">Print Today's Schedule</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold border-b pb-2 mb-3">Official Schedule</h3>
+                            <div id="official-schedule-container" class="space-y-3"></div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold border-b pb-2 mb-3">Personal Diary & Appointments</h3>
+                            <textarea id="personal-diary-textarea" class="w-full h-48 p-2 border rounded-md print-hide" placeholder="Your private notes for the day..."></textarea>
+                            <div class="prose prose-sm mt-2 max-w-none print-only" id="personal-diary-print-view"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="prodSchedule" class="tab-content"><div class="mb-4 print-hide"><button id="print-ps-btn" class="px-4 py-2 bg-gray-600 text-white font-semibold rounded-md hover:bg-gray-700">Print Schedule</button></div><div id="ps-schedule-grid" class="ps-grid bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 printable-area"></div></div>
+<a id="btn-home-link" href="index.html" title="Αρχική" class="self-start inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Αρχική</a></div></header><div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 mb-6 flex justify-between print-hide"><button id="print-ws-btn" class="px-4 py-2 bg-gray-600 text-white font-semibold rounded-md hover:bg-gray-700">Print Schedule</button><button id="ws-save-btn" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition-colors">Save Changes</button>
+                <div class="ml-3 flex items-center gap-2 print-hide">
+                    <label class="text-sm">Τμήμα:</label>
+                    <select id="ws-dept-select" class="border rounded p-1 text-sm"></select>
+                    <input id="ws-dept-pass" type="password" placeholder="Κωδικός" class="border rounded p-1 text-sm w-28">
+                    <button id="ws-dept-unlock" class="px-2 py-1 bg-gray-800 text-white rounded text-sm">Unlock</button>
+                    <span id="ws-dept-status" class="text-xs text-gray-500"></span>
+                </div>
+                <label class="ml-3 inline-flex items-center print-hide">
+                    <input id="ws-autosave-toggle" type="checkbox" class="mr-2">
+                    <span class="text-sm text-gray-700">Autosave</span>
+                </label></div><main id="ws-content-area" class="printable-area"></main><div id="ws-legend" class="mt-8 p-6 bg-white rounded-lg shadow-sm border print-hide"></div></div>
+            <div id="settings" class="tab-content"><div class="space-y-8"><section class="bg-white p-6 rounded-lg shadow-md"><h2 class="text-2xl font-bold mb-4">Highlighting Rules</h2><p class="text-sm text-gray-600 mb-4">Define rules to automatically highlight dates.</p><button id="manage-highlighting-btn-settings" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Manage Rules</button></section><section class="bg-white p-6 rounded-lg shadow-md"><h2 class="text-2xl font-bold mb-4">Manage Spaces</h2><div class="overflow-x-auto"><table class="min-w-full divide-y"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Code</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Color</th><th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th></tr></thead><tbody id="settings-spaces-table" class="bg-white divide-y"></tbody></table></div><button id="settings-add-space" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">+ Add Space</button></section><section class="bg-white p-6 rounded-lg shadow-md"><h2 class="text-2xl font-bold mb-4">Manage Staff</h2><div class="overflow-x-auto"><table class="min-w-full divide-y"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">OT Group</th><th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th></tr></thead><tbody id="settings-staff-table" class="bg-white divide-y"></tbody></table></div><button id="settings-add-staff" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">+ Add Staff</button></section></div></div>
+        </div>
+    </div>
+
+    <div id="replicate-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center"><div class="modal-overlay absolute inset-0 bg-black bg-opacity-50"></div><div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-2xl relative"><h3 class="text-xl font-semibold mb-6">Auto-Scheduler / Replicate Events</h3><div class="space-y-4"><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div><label>Activity Code</label><input type="text" id="replicate-activity" class="mt-1 block w-full p-2 border"></div><div><label>From Date</label><input type="text" id="replicate-start-date" class="mt-1 block w-full p-2 border" placeholder="DD/MM/YYYY"></div><div><label>To Date</label><input type="text" id="replicate-end-date" class="mt-1 block w-full p-2 border" placeholder="DD/MM/YYYY"></div></div><div class="mt-4"><p class="font-medium mb-2">Select Days and Set Times/Spaces:</p><div id="replicate-days-container" class="space-y-2"></div></div></div><div class="mt-8 flex justify-end items-center"><button id="replicate-cancel-btn" class="bg-gray-300 px-4 py-2 rounded-md">Cancel</button><button id="replicate-apply-btn" class="ml-2 bg-blue-600 text-white px-4 py-2 rounded-md">Apply</button></div></div></div>
+    <div id="ps-event-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center"><div class="modal-overlay absolute inset-0 bg-black bg-opacity-50"></div><div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg relative"><h3 id="ps-modal-title" class="text-xl font-semibold mb-6">Edit Event</h3><div class="space-y-4"><div><label>Production</label><select id="ps-modal-prod" class="mt-1 block w-full bg-gray-100" disabled></select></div><div><label>Activity</label><input type="text" id="ps-modal-activity" class="mt-1 block w-full"></div><div><label>Space</label><select id="ps-modal-space" class="mt-1 block w-full"></select></div><div><label>Time</label><input type="text" id="ps-modal-time" class="mt-1 block w-full"></div></div><div class="mt-8 flex justify-between items-center"><button id="ps-modal-delete-btn" class="bg-red-600 text-white px-4 py-2 rounded-md">Delete</button><div><button id="ps-modal-cancel-btn" class="bg-gray-300 px-4 py-2 rounded-md">Cancel</button><button id="ps-modal-save-btn" class="ml-2 bg-blue-600 text-white px-4 py-2 rounded-md">Save</button></div></div></div></div>
+    <div id="goto-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center"><div class="modal-overlay absolute inset-0 bg-black bg-opacity-50"></div><div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm relative"><h3 class="text-lg font-semibold mb-4">Go To Date</h3><div><input type="date" id="goto-date-input" class="w-full p-2 border"><div class="flex justify-end mt-2"><button id="cancel-goto-btn" class="bg-gray-300 px-4 py-2 rounded-md">Cancel</button><button id="submit-goto-btn" class="ml-2 bg-blue-600 text-white px-4 py-2 rounded-md">Go</button></div></div></div></div>
+    <div id="highlighting-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center"><div class="modal-overlay absolute inset-0 bg-black bg-opacity-50"></div><div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-3xl relative max-h-[80vh] flex flex-col"><h3 class="text-xl font-semibold mb-4">Manage Highlighting Rules</h3><div id="rules-container" class="overflow-y-auto pr-2 space-y-3"></div><div class="mt-4 pt-4 border-t"><button id="save-highlight-rules-btn" class="bg-blue-600 text-white px-4 py-2 rounded-md">Save Changes</button><button id="add-rule-btn" class="bg-indigo-500 text-white px-4 py-2 rounded-md ml-2">+ Add Rule</button><button id="close-highlight-modal-btn" class="ml-2 bg-gray-500 text-white px-4 py-2 rounded-md">Close</button></div></div></div>
+    <div id="ws-warning-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"><div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full"><h3 class="text-xl font-bold text-yellow-600">Attention: Editing Past Record</h3><p class="mt-2">To edit an older week, please enter the security code.</p><div class="mt-4"><label for="ws-password-input" class="block text-sm">Security Code</label><input type="password" id="ws-password-input" class="mt-1 block w-full border-gray-300"><p id="ws-password-error" class="text-red-500 text-sm mt-1 hidden">Incorrect code.</p></div><div class="mt-6 flex justify-end gap-3"><button id="ws-cancel-btn" class="px-4 py-2 bg-gray-200 rounded-md">Cancel</button><button id="ws-unlock-btn" class="px-4 py-2 bg-yellow-500 text-white rounded-md">Unlock</button></div></div></div>
+    <div id="security-code-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"><div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full"><h3 class="text-xl font-bold text-red-600">Confirm Data Reset</h3><p class="mt-2">This will delete all data. This action cannot be undone. Enter the security code to proceed.</p><div class="mt-4"><label for="reset-password-input" class="block text-sm">Security Code</label><input type="password" id="reset-password-input" class="mt-1 block w-full border-gray-300"><p id="reset-password-error" class="text-red-500 text-sm mt-1 hidden">Incorrect code.</p></div><div class="mt-6 flex justify-end gap-3"><button id="reset-cancel-btn" class="px-4 py-2 bg-gray-200 rounded-md">Cancel</button><button id="reset-confirm-btn" class="px-4 py-2 bg-red-600 text-white rounded-md">Reset Data</button></div></div></div>
+<script defer src="https://cdn.tailwindcss.com"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

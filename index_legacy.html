@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Theatre Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tile{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .08s ease, box-shadow .08s ease}
+    .tile:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+    .tile .gr{font-weight:800;font-size:1.05rem;letter-spacing:.2px}
+    .tile .en{font-size:.76rem;color:#6b7280;margin-top:2px;display:block;line-height:1.1}
+    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:12px}
+    @media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .kicker{color:#6b7280;font-size:.85rem}
+    .brand{font-size:1.8rem;font-weight:800;letter-spacing:.2px}
+    .section{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:16px}
+    .badge{display:inline-block;font-size:.65rem;padding:.15rem .45rem;border:1px solid #e5e7eb;border-radius:.75rem;color:#6b7280}
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+  <div class="container mx-auto p-4 md:p-8">
+    <header class="header">
+      <div>
+        <div class="kicker">CYPRUS THEATRE ORGANISATION</div>
+        <h1 class="brand">Theatre Planner</h1>
+      </div>
+      <div class="badge">v24g — Contacts • Meta • Emergency • Collaborators • Leaves • Staff Reports</div>
+    </header>
+
+    <section class="section">
+      <div class="grid">
+        <a class="tile" href="app.html"><span class="gr">Έτος / Gantt</span><span class="en">Yearly Gantt Dashboard</span></a>
+        <a class="tile" href="production_contacts.html"><span class="gr">Παραγωγές / Επαφές</span><span class="en">Production Book / Contacts</span></a>
+        <a class="tile" href="collaborators.html"><span class="gr">Συνεργάτες</span><span class="en">Collaborators (Season)</span></a>
+        <a class="tile" href="production_forecast.html"><span class="gr">Πρόβλεψη</span><span class="en">Production Forecast</span></a>
+        <a class="tile" href="production_budgets.html"><span class="gr">Προϋπολογισμοί</span><span class="en">Production Budgets</span></a>
+        <a class="tile" href="dept_estimates.html"><span class="gr">Εκτιμήσεις Τμημάτων</span><span class="en">Department Estimates</span></a>
+        <a class="tile" href="petty_cash.html"><span class="gr">Μικροέξοδα</span><span class="en">Petty Cash</span></a>
+        <a class="tile" href="leave.html"><span class="gr">Άδειες</span><span class="en">Annual Leave Tracker</span></a>
+        <a class="tile" href="weekly.html"><span class="gr">Εβδομαδιαίο</span><span class="en">Weekly Schedule</span></a>
+        <a class="tile" href="mobile_home.html"><span class="gr">Κινητό</span><span class="en">Mobile Views</span></a>
+        <a class="tile" href="absences_admin.html"><span class="gr">Διοικητικά</span><span class="en">Admin (Leaves & Staff Reports)</span></a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

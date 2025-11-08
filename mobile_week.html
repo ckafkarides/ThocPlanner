@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Εβδομάδα (Κινητό)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white dark:bg-[#0b0f19] text-black dark:text-white" style="font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+  <div id="m-header"></div>
+  <main class="max-w-screen-sm mx-auto px-3 py-3">
+    <div class="flex items-center justify-between mb-2">
+      <button id="w-prev" class="px-2 py-1 text-[12px] rounded bg-gray-200 dark:bg-[#374151]">←</button>
+      <div id="w-title" class="text-center text-sm font-semibold">Εβδομάδα</div>
+      <button id="w-next" class="px-2 py-1 text-[12px] rounded bg-gray-200 dark:bg-[#374151]">→</button>
+    </div>
+    <div id="w-days" class="space-y-2"></div>
+  </main>
+
+  <script type="module">
+    import { renderMobileHeader } from '/src/js/m_common.js';
+    import * as state from '/src/js/state.js';
+    import * as utils from '/src/js/utils.js';
+    import { currentDate, setCurrentDate, startOfISOWeek, endOfISOWeek, clampToThisAndNextWeek, weekLabelFor } from '/src/js/m_state.js';
+    renderMobileHeader('week');
+    if (typeof state.loadAllData === 'function') state.loadAllData();
+
+    function renderWeek(d) {
+      const s = startOfISOWeek(d);
+      const e = endOfISOWeek(d);
+      document.getElementById('w-title').textContent = weekLabelFor(d);
+      const wrap = document.getElementById('w-days');
+      wrap.innerHTML = '';
+      for (let i=0;i<7;i++) {
+        const day = new Date(s); day.setUTCDate(day.getUTCDate()+i);
+        const card = document.createElement('div');
+        card.className = 'rounded-lg bg-white dark:bg-[#111827] shadow p-2';
+        const header = document.createElement('div');
+        header.className = 'text-[12px] font-semibold mb-1';
+        header.textContent = day.toLocaleDateString('el', { weekday:'long', day:'2-digit', month:'2-digit' });
+        card.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-1 text-[12px]';
+        // TODO: plug in your production events per day; placeholder row:
+        const empty = document.createElement('div');
+        empty.className = 'text-gray-500 dark:text-gray-400';
+        empty.textContent = '—';
+        list.appendChild(empty);
+
+        card.appendChild(list);
+        wrap.appendChild(card);
+      }
+      // nav enable/disable
+      const today = new Date();
+      const thisStart = startOfISOWeek(today);
+      const nextStart = new Date(thisStart); nextStart.setUTCDate(nextStart.getUTCDate()+7);
+      const atThisWeek = s.getTime() === thisStart.getTime();
+      const atNextWeek = s.getTime() === nextStart.getTime();
+      document.getElementById('w-prev').disabled = atThisWeek;
+      document.getElementById('w-next').disabled = atNextWeek;
+    }
+
+    // initial
+    renderWeek(currentDate);
+
+    document.getElementById('w-prev').addEventListener('click', () => {
+      const d = new Date(startOfISOWeek(currentDate)); d.setUTCDate(d.getUTCDate()-1);
+      setCurrentDate(clampToThisAndNextWeek(d));
+      renderWeek(currentDate);
+    });
+    document.getElementById('w-next').addEventListener('click', () => {
+      const d = new Date(endOfISOWeek(currentDate)); d.setUTCDate(d.getUTCDate()+1);
+      setCurrentDate(clampToThisAndNextWeek(d));
+      renderWeek(currentDate);
+    });
+  </script>
+  <script type="module" src="./src/js/mobile_week_readonly.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Σελίδα Τμήματος</title><link rel="stylesheet" href="./styles_budget.css"/></head>
+<body>
+  <div class="container">
+    <div class="flex items-center">
+      <h1 class="h1" id="title">Τμήμα</h1>
+      <a class="btn ml-auto" id="back-link" href="./budget_detail.html">↩ Πίσω</a>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 2fr; gap:1rem;">
+      <div class="card">
+        <h2 class="h2">Κοστολόγηση</h2>
+        <div id="costing-lines"></div>
+        <div class="flex gap-2" style="margin-top:8px;">
+          <button id="add-cost-line" class="btn secondary">+ Γραμμή</button>
+          <div class="ml-auto"><span class="small">Σύνολο κοστολόγησης: </span><strong id="costing-total" class="mono">0.00</strong></div>
+        </div>
+        <div class="hr"></div>
+        <div class="flex gap-2" style="justify-content:flex-end;">
+          <button id="save-costing" class="btn success">Αποθήκευση Κοστολόγησης</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">Πραγματικά έξοδα</h2>
+        <div id="expense-lines"></div>
+        <div class="flex gap-2" style="margin-top:8px;">
+          <button id="add-expense-line" class="btn secondary">+ Έξοδο</button>
+          <div class="ml-auto"><span class="small">Σύνολο εξόδων: </span><strong id="expenses-total" class="mono">0.00</strong></div>
+        </div>
+        <div class="hr"></div>
+        <div class="flex gap-2" style="justify-content:flex-end;">
+          <button id="save-expenses" class="btn success">Αποθήκευση Εξόδων</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/js/budget/dept_detail.js"></script>
+</body></html>

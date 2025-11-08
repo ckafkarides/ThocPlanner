@@ -1,0 +1,28 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Αίτηση Άδειας / Leave Application</title><link rel="stylesheet" href="styles.css">
+<style>@media print{.print-hide{display:none!important}.print-show{display:block!important} body{background:#fff}} .print-show{display:none}.hint{font-size:.8rem;color:#6b7280}</style></head>
+<body class="bg-gray-100 text-gray-800 antialiased"><div class="container mx-auto p-4 md:p-8"><header class="mb-6 print-hide"><div class="flex items-start justify-between gap-2"><div>
+<h1 class="text-3xl md:text-4xl font-bold text-gray-900">Αίτηση Άδειας / Leave Application</h1><p class="text-gray-600 mt-1">Συμπλήρωσε την αίτηση και εκτύπωσε για υπογραφή</p></div>
+<div class="flex gap-2"><a href="collaborators.html" class="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium bg-white shadow border hover:shadow-md">Πίσω</a></div></div></header>
+<section class="bg-white rounded-2xl shadow border p-4 md:p-6">
+<form id="abs-form" class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div><label class="block text-sm font-medium mb-1">Όνομα / Name</label><input id="af-name" class="w-full rounded-xl border px-3 py-2"/></div>
+<div><label class="block text-sm font-medium mb-1">Επώνυμο / Surname</label><input id="af-surname" class="w-full rounded-xl border px-3 py-2"/></div>
+<div><label class="block text-sm font-medium mb-1">Παραγωγή / Production</label><input id="af-prod" class="w-full rounded-xl border px-3 py-2" readonly/></div></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div><label class="block text-sm font-medium mb-1">Από / From</label><input id="af-from" type="date" class="w-full rounded-xl border px-3 py-2"/></div>
+<div><label class="block text-sm font-medium mb-1">Μέχρι / To</label><input id="af-to" type="date" class="w-full rounded-xl border px-3 py-2"/></div>
+<div><label class="block text-sm font-medium mb-1">Τύπος / Type</label><select id="af-type" class="w-full rounded-xl border px-3 py-2"><option value="personal">Προσωπική / Personal</option><option value="medical">Ιατρική / Medical</option><option value="other">Άλλη / Other</option></select></div></div>
+<div><label class="block text-sm font-medium mb-1">Δήλωση / Statement</label>
+<div class="text-sm text-gray-700 border rounded-xl p-3">
+<p><strong>GR:</strong> Με την παρούσα αιτούμαι άδεια για το διάστημα <span id="st-from">[από]</span> έως <span id="st-to">[μέχρι]</span> για την παραγωγή <span id="st-prod">[παραγωγή]</span>. Στην καλύτερη γνώση μου, ο/η Καλλιτεχνικός Διευθυντής/Σκηνοθέτης της παράστασης έχει ενημερωθεί και συμφωνεί με την απουσία μου, η οποία δεν θα επηρεάσει τις προθεσμίες και την ομαλή διεξαγωγή του έργου.</p>
+<p class="mt-2"><strong>EN:</strong> I hereby apply for leave for the period from <span id="st-from-en">[from]</span> to <span id="st-to-en">[to]</span> for the production <span id="st-prod-en">[production]</span>. To the best of my knowledge, the Director/Artistic Director of the show has been informed and consents to my absence, which will not affect deadlines or the smooth running of the production.</p>
+</div>
+<p class="hint mt-2">Η αίτηση απευθύνεται προς το <strong>Διοικητικό Συμβούλιο</strong> / Addressed to the <strong>Board of Directors</strong>.</p>
+<p class="hint">⚠️ Μόνο η έντυπη, υπογεγραμμένη έκδοση γίνεται αποδεκτή ως επίσημο έγγραφο. / Only the printed, signed version is accepted as the official document.</p></div>
+<div class="flex justify-end gap-2 print-hide"><button id="af-submit" type="button" class="btn success">Υποβολή / Submit</button><button id="af-print" type="button" class="btn secondary" onclick="window.print()">Εκτύπωση / Print</button></div>
+<div class="print-show mt-6" style="font-family:serif;font-size:12pt;line-height:1.4;">
+<div style="text-align:right;"><div>Προς: Διοικητικό Συμβούλιο</div><div>To: Board of Directors</div></div>
+<div style="margin-top:20px;"><p>Αγαπητά μέλη του Διοικητικού Συμβουλίου,</p><p>Με την παρούσα αιτούμαι άδεια για το διάστημα από <strong><span id="lt-from">[από]</span></strong> έως <strong><span id="lt-to">[μέχρι]</span></strong> για την παραγωγή <strong><span id="lt-prod">[παραγωγή]</span></strong>.</p><p>Στην καλύτερη γνώση μου, ο/η Καλλιτεχνικός Διευθυντής/Σκηνοθέτης έχει ενημερωθεί και συμφωνεί με την απουσία μου, η οποία δεν θα επηρεάσει προθεσμίες ούτε την ομαλή διεξαγωγή της παραγωγής.</p><p style="margin-top:16px;">Με εκτίμηση,</p><p><strong><span id="lt-name">[όνομα]</span> <span id="lt-surname">[επώνυμο]</span></strong></p></div>
+<hr style="margin:20px 0;border:none;border-top:1px solid #ddd" />
+<div><div>Dear Members of the Board of Directors,</div><p>I hereby apply for leave for the period from <strong><span id="lt-from-en">[from]</span></strong> to <strong><span id="lt-to-en">[to]</span></strong> for the production <strong><span id="lt-prod-en">[production]</span></strong>.</p><p>To the best of my knowledge, the Director/Artistic Director has been informed and consents to my absence, which will not affect deadlines or the smooth running of the production.</p><p style="margin-top:16px;">Sincerely,</p><p><strong><span id="lt-name-en">[name]</span> <span id="lt-surname-en">[surname]</span></strong></p></div>
+<div style="margin-top:24px"><p>Υπογραφή Αιτητή / Applicant signature: _____________________________</p><p>Ημερομηνία / Date: _____________________________</p></div></div>
+</form></section></div><script type="module" src="./src/js/absence_form.js"></script></body></html>

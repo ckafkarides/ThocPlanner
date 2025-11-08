@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Μήνας (Κινητό)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-white dark:bg-[#0b0f19] text-black dark:text-white" style="font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;">
+  <div id="m-header"></div>
+  <main class="max-w-screen-sm mx-auto px-3 py-3">
+    <div id="m-month-header" class="text-center text-base font-semibold mb-2">Μήνας</div>
+    <div id="m-month-grid" class="grid grid-cols-7 gap-1"></div>
+  </main>
+
+  <script type="module">
+    import { renderMobileHeader } from '/src/js/m_common.js';
+    import * as state from '/src/js/state.js';
+    import * as utils from '/src/js/utils.js';
+    import { currentDate } from '/src/js/m_state.js';
+    renderMobileHeader('month');
+
+    // Load data if available
+    if (typeof state.loadAllData === 'function') state.loadAllData();
+
+    const now = new Date();
+    const year = now.getUTCFullYear();
+    const month = now.getUTCMonth(); // 0..11
+    const first = new Date(Date.UTC(year, month, 1));
+    const header = document.getElementById('m-month-header');
+    const monthName = first.toLocaleDateString('el', { month: 'long', year: 'numeric' });
+    header.textContent = monthName[0].toUpperCase() + monthName.slice(1);
+
+    const grid = document.getElementById('m-month-grid');
+    // Weekday headers (Mon..Sun)
+    const labels = ['Δε','Τρ','Τε','Πε','Πα','Σα','Κυ'];
+    labels.forEach(l => {
+      const h = document.createElement('div');
+      h.className = 'text-center text-[12px] text-gray-600 dark:text-gray-300';
+      h.textContent = l;
+      grid.appendChild(h);
+    });
+
+    // Compute offset (Monday-based)
+    const dow = (first.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+    for (let i=0;i<dow;i++) {
+      const spacer = document.createElement('div');
+      spacer.className = 'h-12';
+      grid.appendChild(spacer);
+    }
+
+    const daysInMonth = new Date(Date.UTC(year, month+1, 0)).getUTCDate();
+    for (let d=1; d<=daysInMonth; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'h-16 rounded-lg bg-white dark:bg-[#111827] shadow p-1 flex flex-col';
+      const num = document.createElement('div');
+      num.className = 'text-[12px] font-semibold';
+      num.textContent = String(d);
+      cell.appendChild(num);
+
+      // Optional: show small dots for events if you later wire diary data
+      const dots = document.createElement('div');
+      dots.className = 'mt-auto flex gap-1';
+      // (placeholder) leave empty; can be filled using your diary data
+      cell.appendChild(dots);
+
+      grid.appendChild(cell);
+    }
+  </script>
+  <script type="module" src="./src/js/mobile_month.js"></script>
+</body>
+</html>

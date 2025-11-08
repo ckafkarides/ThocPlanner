@@ -1,0 +1,35 @@
+
+:root{ --bg:#f8fafc; --txt:#0f172a; --muted:#64748b; --blue:#0ea5e9; }
+*{ box-sizing:border-box; }
+body{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji; color:#0f172a; background:#f8fafc; margin:0; }
+.container{ max-width:1400px; margin:24px auto; padding:0 16px; }
+.card{ background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); padding:16px; }
+.h1{ font-size:28px; font-weight:800; margin:4px 0 8px; }
+.h2{ font-size:22px; font-weight:700; margin:12px 0 8px; }
+.small{ font-size:12px; color:#6b7280; }
+.flex{ display:flex; } .grid{ display:grid; }
+.gap-2{ gap:.5rem; } .gap-3{ gap:.75rem; } .gap-4{ gap:1rem; }
+.items-center{ align-items:center; } .ml-auto{ margin-left:auto; }
+.btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.5rem .9rem; border-radius:10px; border:1px solid #e5e7eb; background:#0ea5e9; color:#fff; cursor:pointer; text-decoration:none; }
+.btn.secondary{ background:#e5e7eb; color:#111827; }
+.btn.dark{ background:#0f172a; color:#fff; }
+.btn.success{ background:#16a34a; color:#fff; border-color:#16a34a; }
+.btn.warn{ background:#f59e0b; color:#111827; border-color:#f59e0b; }
+.btn.danger{ background:#ef4444; color:#fff; border-color:#ef4444; }
+.label{ font-size:14px; color:#4b5563; margin-bottom:6px; display:block; }
+.select, .input, .textarea{ width:100%; padding:.6rem .7rem; border:1px solid #d1d5db; border-radius:8px; background:#fff; }
+.textarea{ min-height:90px; resize:vertical; }
+.table{ width:100%; border-collapse:separate; border-spacing:0; }
+.table th, .table td{ border:1px solid #e5e7eb; padding:.6rem .5rem; }
+.table th{ background:#f8fafc; text-align:left; }
+.table .num{ text-align:right; }
+a.underline{ text-decoration:underline; color:#0f172a; }
+.modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; padding:16px; z-index:50;}
+.modal{ width:min(880px, 96vw); background:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+.modal .hd{ padding:16px 18px; border-bottom:1px solid #e5e7eb; font-weight:700; }
+.modal .bd{ padding:16px 18px; }
+.modal .ft{ padding:14px 18px; border-top:1px solid #e5e7eb; display:flex; gap:.5rem; justify-content:flex-end; }
+.hr{ height:1px; background:#e5e7eb; margin:10px 0; }
+.hidden{ display:none !important; }
+.mono{ font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+.badge{ font-size:12px; color:#374151; }
